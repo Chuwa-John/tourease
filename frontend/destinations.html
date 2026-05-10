@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TourEase — Packages & Destinations</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/destinations.css" />
+  <link rel="icon" href="data:,">
+</head>
+<body>
+
+  <nav id="navbar" class="scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">Tour<span>Ease</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html#destinations">Destinations</a></li>
+        <li><a href="destinations.html" style="color:var(--earth)">Packages</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline" id="nav-login" style="border-color:var(--earth);color:var(--earth);">Sign In</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span style="background:var(--dusk)"></span>
+        <span style="background:var(--dusk)"></span>
+        <span style="background:var(--dusk)"></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <h1>Explore Our Packages</h1>
+    <p>Hand-crafted journeys across Africa — from savannah safaris to island escapes</p>
+  </div>
+
+  <div class="filter-bar">
+    <div class="container filter-inner">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="Safari">🦁 Safari</button>
+      <button class="filter-btn" data-filter="Beach">🏖️ Beach</button>
+      <button class="filter-btn" data-filter="Adventure">🧗 Adventure</button>
+      <button class="filter-btn" data-filter="Wildlife">🦍 Wildlife</button>
+      <select class="filter-select" id="sort-select">
+        <option value="featured">Featured</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+        <option value="duration">Duration</option>
+      </select>
+      <select class="filter-select" id="country-select">
+        <option value="all">All Countries</option>
+        <option value="Kenya">Kenya</option>
+        <option value="Tanzania">Tanzania</option>
+        <option value="Uganda">Uganda</option>
+        <option value="South Africa">South Africa</option>
+        <option value="Zambia">Zambia</option>
+      </select>
+      <span class="filter-count" id="filter-count"></span>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="loading-grid" id="loading-grid">
+      ${[...Array(6)].map(() => `
+        <div class="skeleton">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-line short"></div>
+            <div class="skeleton-line medium"></div>
+            <div class="skeleton-line"></div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="packages-grid" id="packages-grid" style="display:none;"></div>
+  </main>
+
+  <!-- PACKAGE MODAL -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-img">
+        <img id="modal-img" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <div class="modal-header">
+          <div>
+            <div style="font-size:0.8rem;color:var(--earth);font-weight:500;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;" id="modal-category"></div>
+            <h2 class="modal-title" id="modal-title"></h2>
+          </div>
+          <button class="modal-close" id="modal-close">✕</button>
+        </div>
+        <div class="modal-meta" id="modal-meta"></div>
+        <p class="modal-desc" id="modal-desc"></p>
+        <h4 class="modal-section-title">Trip Highlights</h4>
+        <ul class="modal-list" id="modal-highlights"></ul>
+        <h4 class="modal-section-title">What's Included</h4>
+        <ul class="modal-list" id="modal-includes"></ul>
+        <div class="modal-footer">
+          <div>
+            <div style="font-size:0.8rem;color:var(--muted);text-decoration:line-through;" id="modal-original-price"></div>
+            <div class="modal-price" id="modal-price"></div>
+          </div>
+          <button class="btn-book-now" id="modal-book-btn">Book This Package →</button>
+        <div id="modal-reviews"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="js/destinations.js"></script>
+</body>
+</html>

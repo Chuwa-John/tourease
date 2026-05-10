@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TourEase — Admin</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="icon" href="data:,">
+</head>
+<body>
+
+  <nav id="navbar" class="scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">Tour<span>Ease</span></a>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:0.8rem;color:var(--earth);font-weight:600;text-transform:uppercase;letter-spacing:1px;">Admin Panel</span>
+      </div>
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-outline" style="border-color:var(--earth);color:var(--earth);">My Dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-label">Main</div>
+      <button class="admin-nav-item active" data-tab="overview">📊 Overview</button>
+      <button class="admin-nav-item" data-tab="packages">📦 Packages</button>
+      <button class="admin-nav-item" data-tab="bookings">🗓️ Bookings</button>
+      <button class="admin-nav-item" data-tab="users">👥 Users</button>
+      <div class="admin-sidebar-label">Account</div>
+      <a href="dashboard.html" class="admin-nav-item">👤 My Dashboard</a>
+      <button class="admin-nav-item" id="admin-signout">🚪 Sign Out</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main" id="admin-main">
+      <div style="text-align:center;padding:80px;">
+        <p style="color:var(--muted);">Loading admin panel...</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- PACKAGE MODAL -->
+  <div class="admin-modal-overlay" id="pkg-modal-overlay">
+    <div class="admin-modal">
+      <h3 id="pkg-modal-title">Add Package</h3>
+      <div class="admin-form-row">
+        <div class="admin-form-group">
+          <label>Title</label>
+          <input type="text" id="pkg-title" placeholder="Safari package name" />
+        </div>
+        <div class="admin-form-group">
+          <label>Category</label>
+          <select id="pkg-category">
+            <option>Safari</option>
+            <option>Beach</option>
+            <option>Adventure</option>
+            <option>Wildlife</option>
+            <option>Cultural</option>
+          </select>
+        </div>
+      </div>
+      <div class="admin-form-row">
+        <div class="admin-form-group">
+          <label>Destination</label>
+          <input type="text" id="pkg-destination" placeholder="Maasai Mara" />
+        </div>
+        <div class="admin-form-group">
+          <label>Country</label>
+          <input type="text" id="pkg-country" placeholder="Kenya" />
+        </div>
+      </div>
+      <div class="admin-form-row">
+        <div class="admin-form-group">
+          <label>Price (KES)</label>
+          <input type="number" id="pkg-price" placeholder="85000" />
+        </div>
+        <div class="admin-form-group">
+          <label>Original Price (KES)</label>
+          <input type="number" id="pkg-original-price" placeholder="100000" />
+        </div>
+      </div>
+      <div class="admin-form-row">
+        <div class="admin-form-group">
+          <label>Duration (days)</label>
+          <input type="number" id="pkg-duration" placeholder="5" />
+        </div>
+        <div class="admin-form-group">
+          <label>Max Group Size</label>
+          <input type="number" id="pkg-group-size" placeholder="8" />
+        </div>
+      </div>
+      <div class="admin-form-group">
+        <label>Image URL</label>
+        <input type="url" id="pkg-image" placeholder="https://images.unsplash.com/..." />
+      </div>
+      <div class="admin-form-group">
+        <label>Description</label>
+        <textarea id="pkg-description" rows="3" placeholder="Package description..."></textarea>
+      </div>
+      <div class="admin-form-group">
+        <label>Highlights (comma separated)</label>
+        <input type="text" id="pkg-highlights" placeholder="Game drives, Bush breakfast, Expert guide" />
+      </div>
+      <div class="admin-form-group">
+        <label>Includes (comma separated)</label>
+        <input type="text" id="pkg-includes" placeholder="Accommodation, All meals, Park fees" />
+      </div>
+      <div class="admin-modal-footer">
+        <button class="btn-modal-cancel" id="pkg-modal-cancel">Cancel</button>
+        <button class="btn-modal-save" id="pkg-modal-save">Save Package</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

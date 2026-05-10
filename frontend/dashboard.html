@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TourEase — My Dashboard</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="icon" href="data:,">
+</head>
+<body>
+
+  <nav id="navbar" class="scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">Tour<span>Ease</span></a>
+      <div class="nav-actions">
+        <a href="destinations.html" class="btn btn-primary">Book a Trip</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebar-avatar">?</div>
+        <h4 id="sidebar-name">Loading...</h4>
+        <p id="sidebar-email">—</p>
+      </div>
+
+      <button class="sidebar-nav-item active" data-tab="bookings">
+        <span class="nav-icon">🗓️</span> My Bookings
+      </button>
+      <button class="sidebar-nav-item" data-tab="profile">
+        <span class="nav-icon">👤</span> Profile
+      </button>
+      <a href="destinations.html" class="sidebar-nav-item">
+        <span class="nav-icon">🌍</span> Explore Packages
+      </a>
+
+      <div class="sidebar-signout">
+        <button class="sidebar-nav-item" id="signout-btn">
+          <span class="nav-icon">🚪</span> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dashboard-main">
+
+      <!-- BOOKINGS TAB -->
+      <div id="tab-bookings">
+        <div class="dashboard-header">
+          <h1 id="welcome-msg">Welcome back!</h1>
+          <p>Here's an overview of your travel activity.</p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-card-icon">🗓️</div>
+            <div class="stat-card-num" id="stat-total">0</div>
+            <div class="stat-card-label">Total Bookings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon">✈️</div>
+            <div class="stat-card-num" id="stat-upcoming">0</div>
+            <div class="stat-card-label">Upcoming Trips</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon">✅</div>
+            <div class="stat-card-num" id="stat-completed">0</div>
+            <div class="stat-card-label">Completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon">💰</div>
+            <div class="stat-card-num" id="stat-spent">0</div>
+            <div class="stat-card-label">Total Spent (KES)</div>
+          </div>
+        </div>
+
+        <!-- UPCOMING -->
+        <div class="dash-section">
+          <div class="dash-section-header">
+            <h2>Upcoming Trips</h2>
+          </div>
+          <div id="upcoming-list">
+            <div class="empty-dash">
+              <div class="empty-icon">✈️</div>
+              <h3>No upcoming trips</h3>
+              <p>Your next adventure is just a booking away.</p>
+              <a href="destinations.html" class="btn-explore">Explore Packages</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- HISTORY -->
+        <div class="dash-section">
+          <div class="dash-section-header">
+            <h2>Booking History</h2>
+          </div>
+          <div id="history-list">
+            <div class="empty-dash">
+              <div class="empty-icon">📋</div>
+              <h3>No bookings yet</h3>
+              <p>Start exploring and book your first trip!</p>
+              <a href="destinations.html" class="btn-explore">Browse Packages</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE TAB -->
+      <div id="tab-profile" style="display:none;">
+        <div class="dashboard-header">
+          <h1>My Profile</h1>
+          <p>Manage your personal information.</p>
+        </div>
+        <div class="profile-card">
+          <div class="profile-field">
+            <label>First Name</label>
+            <input type="text" id="prof-firstName" />
+          </div>
+          <div class="profile-field">
+            <label>Last Name</label>
+            <input type="text" id="prof-lastName" />
+          </div>
+          <div class="profile-field">
+            <label>Email</label>
+            <input type="email" id="prof-email" disabled style="opacity:0.6;" />
+          </div>
+          <div class="profile-field">
+            <label>Phone</label>
+            <input type="tel" id="prof-phone" />
+          </div>
+          <button class="btn-save" id="save-profile-btn">Save Changes</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

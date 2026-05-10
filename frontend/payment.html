@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TourEase — M-Pesa Payment</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/payment.css" />
+  <link rel="icon" href="data:,">
+</head>
+<body>
+
+  <nav id="navbar" class="scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">Tour<span>Ease</span></a>
+      <div class="nav-actions" id="nav-actions">
+        <a href="dashboard.html" class="btn btn-outline" style="border-color:var(--earth);color:var(--earth);">My Trips</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="payment-layout">
+    <div class="payment-card">
+
+      <!-- STEPS -->
+      <div class="payment-steps">
+        <div class="step done">
+          <div class="step-circle">✓</div>
+          <span class="step-label">Details</span>
+        </div>
+        <div class="step-line done"></div>
+        <div class="step done">
+          <div class="step-circle">✓</div>
+          <span class="step-label">Booking</span>
+        </div>
+        <div class="step-line" id="line-2"></div>
+        <div class="step active" id="step-3">
+          <div class="step-circle">3</div>
+          <span class="step-label">Payment</span>
+        </div>
+        <div class="step-line" id="line-3"></div>
+        <div class="step" id="step-4">
+          <div class="step-circle">4</div>
+          <span class="step-label">Confirmed</span>
+        </div>
+      </div>
+
+      <!-- PHONE INPUT SCREEN -->
+      <div id="phone-screen">
+        <div class="mpesa-header">
+          <div class="mpesa-logo">
+            <span class="m">M</span>-PESA
+          </div>
+          <h2>Pay with M-Pesa</h2>
+          <p class="subtitle">Enter your M-Pesa registered phone number to receive a payment prompt.</p>
+        </div>
+
+        <div class="payment-summary" id="payment-summary">
+          <div class="payment-summary-row">
+            <span>Package</span>
+            <span id="sum-package">Loading...</span>
+          </div>
+          <div class="payment-summary-row">
+            <span>Guests</span>
+            <span id="sum-guests">—</span>
+          </div>
+          <div class="payment-summary-row">
+            <span>Travel Date</span>
+            <span id="sum-date">—</span>
+          </div>
+          <div class="payment-summary-total">
+            <span>Total Amount</span>
+            <span id="sum-total">KES —</span>
+          </div>
+        </div>
+
+        <div class="payment-form-group">
+          <label>M-Pesa Phone Number</label>
+          <div class="phone-input-wrap">
+            <span class="phone-prefix">🇰🇪 +254</span>
+            <input type="tel" id="phone-input" placeholder="700 000 000" maxlength="9" />
+          </div>
+        </div>
+
+        <button class="btn-pay" id="pay-btn">
+          <span class="btn-text">💳 Send Payment Request</span>
+          <div class="spinner"></div>
+        </button>
+
+        <div class="secure-badge">
+          🔒 Secured by Safaricom M-Pesa
+        </div>
+      </div>
+
+      <!-- PROCESSING SCREEN -->
+      <div class="processing-screen" id="processing-screen">
+        <div class="pulse-ring">
+          <span class="pulse-icon">📱</span>
+        </div>
+        <h3>Processing Payment</h3>
+        <p>Check your phone for the M-Pesa prompt and enter your PIN to confirm.</p>
+        <ul class="processing-steps">
+          <li id="ps-1" class="active">
+            <div class="step-dot"></div>
+            STK Push sent to your phone
+          </li>
+          <li id="ps-2">
+            <div class="step-dot"></div>
+            Waiting for PIN confirmation
+          </li>
+          <li id="ps-3">
+            <div class="step-dot"></div>
+            Verifying with Safaricom
+          </li>
+          <li id="ps-4">
+            <div class="step-dot"></div>
+            Confirming booking
+          </li>
+        </ul>
+      </div>
+
+      <!-- SUCCESS SCREEN -->
+      <div class="success-screen" id="success-screen">
+        <div class="success-icon">✅</div>
+        <h3>Payment Successful!</h3>
+        <p>Your booking has been confirmed. You'll receive an SMS confirmation shortly.</p>
+        <div class="confirmation-ref">
+          <p>M-Pesa Confirmation Code</p>
+          <strong id="mpesa-ref">—</strong>
+        </div>
+        <div class="confirmation-ref" style="margin-top:8px;">
+          <p>Booking Reference</p>
+          <strong id="booking-ref">—</strong>
+        </div>
+        <a href="dashboard.html" class="btn-dashboard">View My Bookings →</a>
+      </div>
+
+      <!-- FAIL SCREEN -->
+      <div class="fail-screen" id="fail-screen">
+        <div class="fail-icon">❌</div>
+        <h3>Payment Failed</h3>
+        <p>The payment was not completed. This could be due to insufficient funds or PIN timeout.</p>
+        <button class="btn-retry" id="retry-btn">Try Again</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="js/payment.js"></script>
+</body>
+</html>

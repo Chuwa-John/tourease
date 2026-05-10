@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TourEase — Book Your Trip</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/booking.css" />
+  <link rel="icon" href="data:,">
+</head>
+<body>
+
+  <nav id="navbar" class="scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">Tour<span>Ease</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html#destinations">Destinations</a></li>
+        <li><a href="destinations.html">Packages</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions" id="nav-actions">
+        <a href="login.html" class="btn btn-outline" style="border-color:var(--earth);color:var(--earth);">Sign In</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span style="background:var(--dusk)"></span>
+        <span style="background:var(--dusk)"></span>
+        <span style="background:var(--dusk)"></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="booking-layout">
+
+      <!-- FORM -->
+      <div class="booking-form-card">
+        <h2>Complete Your Booking</h2>
+        <p>Fill in your details below to reserve your spot.</p>
+
+        <div class="auth-required" id="auth-required" style="display:none;">
+          <p>You need to be signed in to make a booking.</p>
+          <a href="login.html">Sign in</a> &nbsp;·&nbsp; <a href="register.html">Create account</a>
+        </div>
+
+        <div id="booking-form-inner">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" id="firstName" placeholder="John" />
+              <span class="field-error" id="firstName-error">Required</span>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="lastName" placeholder="Doe" />
+              <span class="field-error" id="lastName-error">Required</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="email" placeholder="john@example.com" />
+              <span class="field-error" id="email-error">Valid email required</span>
+            </div>
+            <div class="form-group">
+              <label>Phone (M-Pesa)</label>
+              <input type="tel" id="phone" placeholder="+254 700 000 000" />
+              <span class="field-error" id="phone-error">Required</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Select Start Date</label>
+            <div class="start-dates" id="start-dates">
+              <p style="color:var(--muted);font-size:0.88rem;">Loading available dates...</p>
+            </div>
+            <span class="field-error" id="date-error">Please select a date</span>
+          </div>
+
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <div class="guest-counter">
+              <button id="guests-minus">−</button>
+              <span id="guests-display">2</span>
+              <button id="guests-plus">+</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Special Requests (optional)</label>
+            <textarea id="requests" placeholder="Dietary requirements, accessibility needs, special occasions..."></textarea>
+          </div>
+
+          <button class="btn-submit" id="submit-btn">
+            <span class="btn-text">Proceed to Payment →</span>
+            <div class="spinner"></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="booking-summary">
+        <div class="summary-card" id="summary-card">
+          <div class="loading-state">
+            <p>Loading package details...</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="js/booking.js"></script>
+</body>
+</html>

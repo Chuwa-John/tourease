@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TourEase â€” Discover the World</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸŒ</text></svg>" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">Tour<span>Ease</span></a>
+      <ul class="nav-links">
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="destinations.html">Packages</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Sign In</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge fade-up">
+          âœ¦ Kenya's #1 Tourism Platform
+        </div>
+        <h1 class="fade-up delay-1">
+          Explore the World's<br /><em>Greatest</em> Adventures
+        </h1>
+        <p class="fade-up delay-2">
+          From Maasai Mara safaris to Zanzibar beaches â€” book your perfect journey with ease, confidence, and local expertise.
+        </p>
+        <div class="hero-actions fade-up delay-3">
+          <a href="destinations.html" class="btn btn-primary">Explore Destinations â†“</a>
+          <a href="register.html" class="btn btn-outline">Plan My Trip</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats fade-up delay-4">
+      <div class="stat">
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Destinations</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">12K+</span>
+        <span class="stat-label">Happy Travelers</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">98%</span>
+        <span class="stat-label">Satisfaction</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">15+</span>
+        <span class="stat-label">Countries</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="search-section">
+    <div class="container">
+      <div class="search-bar" id="packages">
+        <div class="search-field">
+          <label>Destination</label>
+          <select id="search-dest">
+            <option value="">All Destinations</option>
+            <option>Maasai Mara, Kenya</option>
+            <option>Zanzibar, Tanzania</option>
+            <option>Serengeti, Tanzania</option>
+            <option>Cape Town, South Africa</option>
+            <option>Bwindi, Uganda</option>
+            <option>Victoria Falls, Zambia</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Category</label>
+          <select id="search-cat">
+            <option value="">All Categories</option>
+            <option>Safari</option>
+            <option>Beach</option>
+            <option>Mountain</option>
+            <option>Cultural</option>
+            <option>Adventure</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Travel Date</label>
+          <input type="date" id="search-date" />
+        </div>
+        <div class="search-field">
+          <label>Guests</label>
+          <select id="search-guests">
+            <option>1 Person</option>
+            <option>2 People</option>
+            <option>3â€“5 People</option>
+            <option>6+ People</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="search-btn">
+          ðŸ” Search
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section class="section" id="destinations">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-label">Popular Picks</p>
+          <h2 class="section-title">Top Destinations</h2>
+          <p class="section-sub">Handpicked experiences across Africa and beyond.</p>
+        </div>
+        <a href="destinations.html" class="btn btn-primary">View All Packages</a>
+      </div>
+      <div class="dest-grid" id="dest-grid">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY TOUREASE -->
+  <section class="section" style="background: var(--sand);" id="about">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:48px;">
+        <p class="section-label">Why Choose Us</p>
+        <h2 class="section-title">Travel with Confidence</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">ðŸ›¡ï¸</div>
+          <h4>Safe & Trusted</h4>
+          <p>Vetted guides, licensed operators, and full travel insurance options.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">ðŸ’³</div>
+          <h4>M-Pesa Payments</h4>
+          <p>Pay securely with M-Pesa, cards, or bank transfer â€” hassle-free.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">ðŸ—ºï¸</div>
+          <h4>Local Expertise</h4>
+          <p>Our guides are born and raised in every destination we offer.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">ðŸ“±</div>
+          <h4>24/7 Support</h4>
+          <p>We're with you from booking to return â€” any time, any question.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="color:white;">Tour<span style="color:var(--earth);">Ease</span></div>
+          <p>Africa's most trusted tourism platform. We turn travel dreams into unforgettable memories.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <a href="destinations.html">Destinations</a>
+          <a href="destinations.html">Packages</a>
+          <a href="#">Safari Tours</a>
+          <a href="#">Beach Holidays</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="#about">About Us</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h5>Support</h5>
+          <a href="login.html">Sign In</a>
+          <a href="register.html">Register</a>
+          <a href="#">FAQ</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Â© 2025 TourEase. All rights reserved.</span>
+        <span>Made with â¤ï¸ for African Travel</span>
+      </div>
+    </div>
+  </footer>
+
+ <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
+
+
