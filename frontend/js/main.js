@@ -1,4 +1,4 @@
-import { auth } from './firebase-config.js';
+﻿import { auth } from './firebase-config.js';
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 // NAV SCROLL
@@ -61,12 +61,7 @@ function renderDestinations(data) {
 renderDestinations(sampleDestinations);
 
 // SEARCH
-function handleSearch() {
-  const dest = document.getElementById('search-dest')?.value;
-  const cat = document.getElementById('search-cat')?.value;
-  const label = dest || cat || 'all destinations';
-  showToast(`Searching ${label}... (Available in Phase 3)`, 'success');
-}
+function handleSearch() {  const dest = document.getElementById('search-dest')?.value.trim().toLowerCase();  const cat = document.getElementById('search-cat')?.value;  const params = new URLSearchParams();  if (dest) params.set('dest', dest);  if (cat && cat !== 'all') params.set('cat', cat);  window.location.href = `destinations.html?${params.toString()}`;}
 
 // SEARCH BUTTON
 document.getElementById('search-btn')?.addEventListener('click', handleSearch);
